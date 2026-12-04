@@ -1,425 +1,245 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TEAM PHANTOM - Under Maintenance</title>
-  
-  <!-- Google Fonts: Rajdhani & Inter -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rajdhani:wght@600;700;800&display=swap" rel="stylesheet">
+  <title>☠️𝕿𝖊𝖆𝖒 𝕻𝖍𝖆𝖓𝖙𝖔𝖒☠️ | Tactical Batches</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: { extend: {} }
+    };
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
 
   <style>
-    :root {
-      --bg-dark: #070b14;
-      --card-bg: #0f172a;
-      --card-hover: #131e36;
-      --accent-gold: #f59e0b;
-      --accent-blue: #2563eb;
-      --text-white: #f8fafc;
-      --text-muted: #94a3b8;
-      --border: #1e293b;
-    }
-
     * {
-      box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: 'Inter', sans-serif;
+      box-sizing: border-box;
+      font-family: "Rajdhani", sans-serif;
+      font-weight: 700;
     }
 
-    body {
-      background-color: var(--bg-dark);
-      color: var(--text-white);
-      background-image: 
-        radial-gradient(circle at 50% 0%, #172554 0%, transparent 60%),
-        radial-gradient(circle at 10% 40%, rgba(30, 58, 138, 0.2) 0%, transparent 40%);
+    html, body {
+      background-color: #020617 !important;
+      background-image: linear-gradient(135deg, #020617 0%, #081229 50%, #0b1d45 100%) !important;
+      color: #f8fafc !important;
       min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
       overflow-x: hidden;
     }
 
-    /* NAVBAR */
-    .navbar {
-      background: rgba(7, 11, 20, 0.95);
-      border-bottom: 2px solid var(--border);
-      padding: 14px 24px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      backdrop-filter: blur(10px);
+    .font-stencil { font-family: "Black Ops One", cursive; }
+    .font-orbitron { font-family: "Orbitron", sans-serif; font-weight: 900; }
+    .font-body { font-family: "Inter", sans-serif; font-weight: 700; }
+
+    .armor-panel {
+      background: rgba(6, 12, 30, 0.96);
+      border: 2px solid rgba(255, 215, 0, 0.65);
+      box-shadow: 0 0 40px rgba(255, 215, 0, 0.16), inset 0 0 18px rgba(255, 215, 0, 0.08);
     }
 
-    .brand-wrap {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      text-decoration: none;
+    .phantom-btn {
+      transition: all 0.25s ease-in-out;
     }
 
-    .main-logo {
-      width: 46px;
-      height: 46px;
-      border-radius: 50%;
-      border: 2px solid var(--accent-gold);
-      object-fit: cover;
-      background: #0f172a;
-      display: block;
-    }
-
-    .brand-text {
-      font-family: 'Rajdhani', sans-serif;
-      font-size: 26px;
-      font-weight: 800;
-      letter-spacing: 1.5px;
-      color: #ffffff;
-      text-transform: uppercase;
-    }
-    .brand-text span {
-      color: var(--accent-gold);
-    }
-
-    /* 3-BAR HAMBURGER BUTTON */
-    .menu-btn {
-      background: #1e293b;
-      border: 1px solid var(--accent-gold);
-      color: var(--accent-gold);
-      width: 44px;
-      height: 44px;
-      border-radius: 8px;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      gap: 5px;
-      transition: all 0.2s ease;
-      position: relative !important;
-      z-index: 1000 !important;
-      pointer-events: auto !important;
-    }
-    .menu-btn:hover {
-      background: var(--accent-gold);
-    }
-    .menu-btn:hover .bar {
-      background: #000;
-    }
-    .bar {
-      width: 22px;
-      height: 2.5px;
-      background: var(--accent-gold);
-      border-radius: 2px;
-      transition: all 0.2s ease;
-    }
-
-    /* SIDEBAR OVERLAY & DRAWER */
-    .sidebar-overlay {
-      display: none;
-      position: fixed;
-      top: 0; left: 0; width: 100vw; height: 100vh;
-      background: rgba(0, 0, 0, 0.75);
-      z-index: 99998 !important;
-      backdrop-filter: blur(4px);
-    }
-
-    .sidebar {
-      position: fixed !important;
-      top: 0 !important;
-      right: -400px !important;
-      width: 340px !important;
-      max-width: 85vw !important;
-      height: 100vh !important;
-      background: #0b1120 !important;
-      border-left: 2px solid var(--accent-gold);
-      z-index: 99999 !important;
-      transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
-      display: flex;
-      flex-direction: column;
-      padding: 24px;
-      box-shadow: -15px 0 40px rgba(0, 0, 0, 0.9) !important;
-      overflow-y: auto;
-    }
-
-    .sidebar-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 16px;
-      margin-bottom: 22px;
-    }
-    .sidebar-title {
-      font-family: 'Rajdhani', sans-serif;
-      font-size: 22px;
-      font-weight: 700;
-      color: var(--accent-gold);
-      text-transform: uppercase;
-      letter-spacing: 1px;
-    }
-    .close-btn {
-      background: #1e293b;
-      border: 1px solid var(--border);
-      color: #fff;
-      font-size: 20px;
-      width: 36px;
-      height: 36px;
-      border-radius: 6px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .close-btn:hover {
-      background: #dc2626;
-      border-color: #dc2626;
-    }
-
-    .sidebar-box {
-      background: #0f172a;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 16px;
-      margin-bottom: 20px;
-    }
-    .sidebar-box h4 {
-      font-family: 'Rajdhani', sans-serif;
-      font-size: 16px;
-      color: var(--accent-gold);
-      margin-bottom: 10px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .sidebar-box p {
-      font-size: 13px;
-      color: #cbd5e1;
-      line-height: 1.5;
-      margin-bottom: 14px;
-    }
-
-    .admin-contact-btn {
-      display: block;
-      width: 100%;
-      background: linear-gradient(1deg, #0284c7, #0369a1);
-      color: #fff;
-      text-decoration: none;
-      padding: 11px;
-      border-radius: 6px;
-      font-weight: 600;
-      font-size: 13px;
-      text-align: center;
-      transition: 0.2s;
-    }
-    .admin-contact-btn:hover {
-      background: linear-gradient(1deg, #0ea5e9, #0284c7);
-    }
-
-    .disclaimer-text {
-      font-size: 12px;
-      color: #94a3b8;
-      line-height: 1.6;
-    }
-
-    .sidebar-footer {
-      margin-top: auto;
-      text-align: center;
-      font-size: 12px;
-      color: #64748b;
-      border-top: 1px solid var(--border);
-      padding-top: 16px;
-    }
-
-    /* MAINTENANCE CONSOLE */
-    .maintenance-container {
-      max-width: 520px;
-      margin: auto;
-      padding: 20px;
-      width: 100%;
-    }
-
-    .maintenance-card {
-      background: var(--card-bg);
-      border: 1px solid var(--accent-gold);
-      border-radius: 16px;
-      padding: 40px 30px;
-      text-align: center;
-      box-shadow: 0 15px 40px rgba(0,0,0,0.6), 0 0 25px rgba(245, 158, 11, 0.15);
-    }
-
-    .maintenance-icon {
-      font-size: 54px;
-      margin-bottom: 16px;
-      animation: pulse 2s infinite;
-    }
-
-    @keyframes pulse {
-      0% { transform: scale(1); }
-      50% { transform: scale(1.1); }
-      100% { transform: scale(1); }
-    }
-
-    .maintenance-card h1 {
-      font-family: 'Rajdhani', sans-serif;
-      font-size: 32px;
-      font-weight: 800;
-      color: #fff;
-      margin-bottom: 14px;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-    }
-    .maintenance-card h1 span {
-      color: var(--accent-gold);
-    }
-
-    .maintenance-card p {
-      font-size: 14.5px;
-      color: var(--text-muted);
-      line-height: 1.6;
-      margin-bottom: 25px;
-    }
-
-    .btn-whatsapp {
-      display: block;
-      width: 100%;
-      background: linear-gradient(135deg, #10b981, #059669);
-      color: #fff;
-      text-decoration: none;
-      text-align: center;
-      padding: 13px;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 14px;
-      font-family: 'Rajdhani', sans-serif;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      transition: all 0.2s ease;
-      box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
-    }
-    .btn-whatsapp:hover {
-      background: linear-gradient(135deg, #34d399, #10b981);
-      box-shadow: 0 6px 20px rgba(16, 185, 129, 0.5);
+    .phantom-btn:hover {
+      background-color: #0ea5e9 !important;
+      color: #ffffff !important;
+      border-color: #38bdf8 !important;
+      box-shadow: 0 0 22px rgba(14, 165, 233, 0.65), 0 0 40px rgba(56, 189, 248, 0.35);
       transform: translateY(-2px);
     }
 
-    /* FOOTER */
-    .footer {
-      text-align: center;
-      padding: 20px;
-      font-size: 12px;
-      color: #64748b;
-      border-top: 1px solid var(--border);
-      background: rgba(7, 11, 20, 0.95);
-      font-family: 'Rajdhani', sans-serif;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-    }
-
-    @media (max-width: 600px) {
-      .maintenance-card { padding: 30px 20px; }
-      .maintenance-card h1 { font-size: 26px; }
-      .brand-text { font-size: 22px; }
+    .phantom-btn:active {
+      transform: scale(0.97);
     }
   </style>
 </head>
-<body>
 
-  <!-- NAVBAR -->
-  <header class="navbar">
-    <div class="brand-wrap">
-      <img src="logo.jpeg" alt="Team Phantom Logo" class="main-logo" onerror="this.src='https://via.placeholder.com/50/f59e0b/000000?text=TP'" />
-      <div class="brand-text">Team <span>Phantom</span></div>
+<body class="text-white min-h-screen flex flex-col justify-between">
+  <!-- TOP HEADER WITH TEAM PHANTOM LOGO -->
+  <header class="w-full py-4 px-5 sm:px-8 border-b border-amber-500/25 bg-black/75 backdrop-blur-md sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3.5">
+        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-black border-2 border-amber-400 p-0.5 shadow-[0_0_20px_rgba(255,215,0,0.3)] flex items-center justify-center overflow-hidden shrink-0">
+          <img
+            src="logo.jpg"
+            alt="Team Phantom Logo"
+            class="w-full h-full object-cover rounded-[10px]"
+            onerror="this.src='https://via.placeholder.com/120/020617/ffd700?text=TP';"
+          />
+        </div>
+        <div>
+          <h1 class="font-stencil text-xl sm:text-3xl tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-sky-400 to-amber-300">
+            TEAM PHANTOM
+          </h1>
+          <p class="font-orbitron text-[10px] sm:text-xs text-neutral-400 tracking-widest uppercase">
+            TACTICAL BATCHES &amp; ENROLLMENT
+          </p>
+        </div>
+      </div>
+
+      <a
+        href="payment.html"
+        class="px-4 py-2 rounded-xl bg-amber-400/15 border border-amber-400/50 text-amber-300 font-orbitron text-xs uppercase tracking-wider phantom-btn"
+      >
+        PAYMENT &rarr;
+      </a>
     </div>
-    
-    <!-- 3-Line Hamburger Menu Button -->
-    <button class="menu-btn" onclick="openMenu()" aria-label="Open Navigation Menu">
-      <span class="bar"></span>
-      <span class="bar"></span>
-      <span class="bar"></span>
-    </button>
   </header>
 
-  <!-- SIDEBAR OVERLAY & DRAWER -->
-  <div id="sidebarOverlay" class="sidebar-overlay" onclick="closeMenu()"></div>
-  <aside id="sidebarDrawer" class="sidebar">
-    <div class="sidebar-top">
-      <div class="sidebar-title">Menu & Control</div>
-      <button class="close-btn" onclick="closeMenu()" aria-label="Close Menu">&times;</button>
-    </div>
-
-    <!-- 1. ADMIN PANEL -->
-    <div class="sidebar-box">
-      <h4>🛡️ Admin Support Desk</h4>
-      <p>For batch enrollment verification, manual approval, or technical assistance, reach out directly to the administrator:</p>
-      <a href="" target="_blank" class="admin-contact-btn">
-        Contact Admin on Telegram
-      </a>
-    </div>
-
-    <!-- 2. CONTENT TAKEDOWN & COPYRIGHT -->
-    <div class="sidebar-box">
-      <h4>⚖️ Content Takedown & Copyright</h4>
-      <div class="disclaimer-text">
-        All educational resources and materials on this portal are curated strictly for academic mentorship and defense exam preparation.<br><br>
-        If any organization, copyright holder, or publisher finds any material that infringes upon intellectual property rights, please contact the administrator via the support button above. The requested content will be reviewed and removed promptly.<br><br>
-        <b>Copyright © 2026 Team Phantom.</b> All rights reserved.
+  <!-- MAIN BATCHES LIST -->
+  <main class="max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 flex-grow">
+    <div class="armor-panel rounded-2xl p-5 sm:p-7 mb-8">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded bg-amber-400/15 border border-amber-400/40 text-amber-300 font-orbitron text-[11px] uppercase tracking-wider mb-2">
+        ⚡ OFFICIAL BATCH LIST
       </div>
-    </div>
-
-    <div class="sidebar-footer">
-      TEAM PHANTOM &bull; Discipline &bull; Victory
-    </div>
-  </aside>
-
-  <!-- MAINTENANCE SECTION -->
-  <main class="maintenance-container">
-    <div class="maintenance-card">
-      <div class="maintenance-icon">🛠️</div>
-      <h1>System <span>Maintenance</span></h1>
-      <p>
-        Website maintenance ke liye band hai. Jaise hi website chalu hogi, aapko official WhatsApp channel par update mil jayega.
+      <h2 class="font-stencil text-2xl sm:text-4xl text-white tracking-wide uppercase">
+        CHOOSE YOUR DEFENSE BATCH
+      </h2>
+      <p class="text-xs sm:text-sm text-neutral-300 font-body mt-1.5">
+        Click Enroll Now on any batch below to proceed to payment.
       </p>
-      <a href="https://whatsapp.com/channel/0029VbCKwhBIXnlwyy2xyb3a" target="_blank" class="btn-whatsapp">
-        Click Here to Join WhatsApp Channel 🚀
-      </a>
     </div>
+
+    <div id="batchesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
   </main>
 
-  <!-- FOOTER -->
-  <footer class="footer">
-    TEAM PHANTOM &bull; DISCIPLINE &bull; VICTORY &bull; &copy; 2026
+  <footer class="w-full bg-black/95 border-t border-amber-500/20 py-3.5 px-4 text-center">
+    <p class="text-[11px] font-body text-neutral-400 tracking-wider">
+      &copy; 2026 TEAM PHANTOM. ALL RIGHTS RESERVED.
+    </p>
   </footer>
 
-  <!-- JAVASCRIPT -->
   <script>
-    function openMenu() {
-      const drawer = document.getElementById("sidebarDrawer");
-      const overlay = document.getElementById("sidebarOverlay");
-      if (drawer) {
-        drawer.style.setProperty("right", "0px", "important");
+    const batchItems = [
+      {
+        id: "nda",
+        name: "NDA Lima",
+        subtitle: "National Defence Academy Batch",
+        price: 40,
+        image: "nda.jpeg",
+        badge: "NDA"
+      },
+      {
+        id: "cds-math",
+        name: "CDS Mathematics",
+        subtitle: "CDS Mathematics Specialist Batch",
+        price: 130,
+        image: "math.jpeg",
+        badge: "CDS MATH"
+      },
+      {
+        id: "cds-ota",
+        name: "CDS OTA",
+        subtitle: "Officers Training Academy Batch",
+        price: 220,
+        image: "ota.jpeg",
+        badge: "CDS OTA"
+      },
+      {
+        id: "afcat",
+        name: "AFCAT",
+        subtitle: "Air Force Common Admission Batch",
+        price: 200,
+        image: "afcat.jpeg",
+        badge: "AFCAT"
+      },
+      {
+        id: "capf",
+        name: "CAPF",
+        subtitle: "Central Armed Police Forces Batch",
+        price: 200,
+        image: "capf.jpeg",
+        badge: "CAPF"
+      },
+      {
+        id: "combo",
+        name: "Combo",
+        subtitle: "All-in-One Defense Combo Batch",
+        price: 700,
+        image: "combo.jpeg",
+        badge: "COMBO"
       }
-      if (overlay) {
-        overlay.style.setProperty("display", "block", "important");
-      }
+    ];
+
+    function goToPayment(batchName, price) {
+      try {
+        sessionStorage.setItem("phantom_selected_batch", batchName);
+        sessionStorage.setItem("phantom_selected_price", String(price));
+        localStorage.setItem("phantom_selected_batch", batchName);
+        localStorage.setItem("phantom_selected_price", String(price));
+      } catch (e) {}
+
+      const params = new URLSearchParams({
+        batch: batchName,
+        price: String(price)
+      });
+      window.location.href = `payment.html?${params.toString()}`;
     }
 
-    function closeMenu() {
-      const drawer = document.getElementById("sidebarDrawer");
-      const overlay = document.getElementById("sidebarOverlay");
-      if (drawer) {
-        drawer.style.setProperty("right", "-400px", "important");
-      }
-      if (overlay) {
-        overlay.style.setProperty("display", "none", "important");
-      }
-    }
+    (function renderBatches() {
+      const grid = document.getElementById("batchesGrid");
+      if (!grid) return;
+
+      grid.innerHTML = batchItems
+        .map(
+          (item) => `
+          <div class="armor-panel rounded-2xl overflow-hidden flex flex-col justify-between group hover:border-amber-400 transition-all duration-300">
+            <div>
+              <div class="relative w-full h-48 bg-black overflow-hidden">
+                <img
+                  src="${item.image}"
+                  alt="${item.name}"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  onerror="this.src='https://via.placeholder.com/450x300/020617/ffd700?text=${encodeURIComponent(item.badge)}';"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#060c1e] via-transparent to-black/35"></div>
+                <div class="absolute top-3 left-3">
+                  <span class="px-2.5 py-0.5 rounded bg-black/85 border border-amber-400/50 text-amber-300 font-orbitron text-[10px] tracking-widest uppercase">
+                    ${item.badge}
+                  </span>
+                </div>
+              </div>
+
+              <div class="p-5">
+                <h3 class="font-stencil text-2xl text-white group-hover:text-amber-400 transition">
+                  ${item.name}
+                </h3>
+                <p class="text-xs text-neutral-300 font-body mt-1">
+                  ${item.subtitle}
+                </p>
+
+                <div class="mt-4 pt-3 border-t border-neutral-800/90 flex items-baseline justify-between">
+                  <span class="text-[11px] font-orbitron text-neutral-400 uppercase tracking-wider">BATCH FEE</span>
+                  <span class="font-orbitron text-2xl text-amber-400 font-extrabold">₹${item.price}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="px-5 pb-5">
+              <button
+                type="button"
+                onclick="goToPayment('${item.name.replace(/'/g, "\\'")}', ${item.price})"
+                class="w-full py-3 rounded-xl bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 text-black font-orbitron font-extrabold text-xs uppercase tracking-wider cursor-pointer shadow-lg phantom-btn"
+              >
+                ENROLL NOW &rarr;
+              </button>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+    })();
   </script>
 </body>
 </html>
